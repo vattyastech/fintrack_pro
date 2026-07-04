@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintrack Pro</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- register section -->
+    <div id="register" class="register">
+        <h2>Create Account</h2>
+        <p>Join FinTrack Pro </p>
+        <form id="registerform" method="post">
+            <div class="register_form">
+                <label for="">Choose a Username</label>
+                <input type="text" name="username">
+            </div>
+            <div class="register_form">
+                <label for="">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <div class="register_form submit_btn">
+                <input type="submit" name="register" id="registerSubmit" placeholder="Register">
+            </div>
+        </form>
+        <p>Already have an account?
+            <span> <button id="login_btn"> Login</button></span>
+        </p>
+    </div>
+
+    <!-- login section -->
+    <div id="login" class="login">
+        <h2>Welcome Back</h2>
+        <p>Login to ExpanceTrack Pro </p>
+        <form id="loginform" method="post">
+            <div class="login_form">
+                <label for="">Username</label>
+                <input type="text" name="username">
+            </div>
+            <div class="login_form">
+                <label for="">Password</label>
+                <input type="text" name="password">
+            </div>
+            <div class="login_form submit_btn">
+                <input type="submit" name="submit" id="loginSubmit">
+            </div>
+        </form>
+        <p>Don`t have an Account?
+            <span> <button id="register_btn"> Register</button></span>
+
+        </p>
+    </div>
+    <div id="transectionModal" class="modal">
+        <div class="transection">
+            <button type="button" class="close-btn" id="closeTransection"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Add Transections</h2>
+
+            <form id="transectionform" method="post">
+                <div class="transection_form">
+                    <label for="transection_type">Type</label>
+                    <select name="transection_type" id="transection_type" required>
+                        <option value="Expense">Expense</option>
+                        <option value="Income">Income</option>
+                    </select>
+                </div>
+                <div class="transection_form">
+                    <label for="transection_description">Description</label>
+                    <input type="text" name="transection_description" id="transection_description" required>
+                </div>
+                <div>
+                    <div class="transection_form">
+                        <label for="transection_amount">Amount</label>
+                        <input type="number" name="transection_amount" id="transection_amount" required>
+                    </div>
+                    <div class="transection_form">
+                        <label for="transection_date">Date</label>
+                        <input type="date" name="transection_date" id="transection_date" required>
+                    </div>
+                </div>
+                <div class="transection_form">
+                    <label for="transection_category">Category</label>
+                    <select name="transection_category" id="transection_category" required>
+                        <option value="Select">Select a category</option>
+                        <option value="Food & Dining">Food & Dining</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Recharge & Bills">Recharge & Bills</option>
+                        <option value="Petrol & Auto">Petrol & Auto</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="transection_form submit_btn">
+                    <button type="submit" id="transection_Submit">Save Transections</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard">
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <h1> <i class="fa-brands fa-fantasy-flight-games"></i>
+                    FinTrack Pro</h1>
+                <li id="show_dashboard"> <i class="fa-solid fa-chart-bar"></i>Dashboard</li>
+                <li id="show_setting"> <i class="fa-solid fa-gear"></i>Setting</li>
+            </div>
+            <div>
+                <button class="add-Transection"> <i class="fa-solid fa-plus"></i>
+                    Add Transections</button>
+            </div>
+        </div>
+
+        <div class="right_sidebar" id="right_sidebar">
+
+            <div class="header" id="header">
+                <div>
+                </div>
+                <div class="header-right">
+                    <h4 id="show_username">username</h4>
+                    <button class="logout-btn"> <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        logout</button>
+                </div>
+            </div>
+            <div class="main" id="main">
+                <div class="setting">
+                    <h1>Setting</h1>
+                    <p>Manage your account profile and app formatting.</p>
+                    <div>
+                        <h2>Profile Details
+                        </h2>
+                        <form id="update_userAndcurency" method="post">
+                            <div class="update_form">
+                                <label for="">Update Username</label>
+                                <input type="text" name="username" id="update_username">
+                            </div>
+                            <div class="update_form">
+                                <label for="">Update Password</label>
+                                <input type="text" name="password" id="update_password">
+                            </div>
+                            <div class="update_form">
+                                <label for="">Primary Currency</label>
+                                <select name="currency" id="update-currency">
+                                    <option value="$">USd $</option>
+                                    <option value="₹"> INR ₹</option>
+                                    <option value="€">EURO €</option>
+                                    <option value="¥">JPY ¥</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="submit" id="update_btn">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="main_dashboard">
+                    <div>
+                        <h1>Financial Overview
+                        </h1>
+                        <p> Real-time tracking application
+                        </p>
+                    </div>
+                    <div class="card">
+
+                        <div class="card1 cards">
+                            <h4>Current Balance</h4>
+                            <div class="icon balance">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+
+                            <h3 class="currBalance">$0.00</h3>
+                        </div>
+
+                        <div class="card2 cards">
+                            <h4>Total Income</h4>
+                            <div class="icon income">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+
+                            <h3 class="green totalIncome">$0.00</h3>
+                        </div>
+
+                        <div class="card3 cards">
+                            <h4>Total Expense</h4>
+                            <div class="icon expense">
+                                <i class="fa-solid fa-arrow-trend-down"></i>
+                            </div>
+
+                            <h3 class="red totalExpense">$0.00</h3>
+                        </div>
+
+                        <div class="card4 cards">
+                            <h4>Total Transactions</h4>
+                            <div class="icon transaction">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <h3 class="totalTransactions">0</h3>
+                        </div>
+
+                    </div>
+                    <div class="sections">
+                        <div class="listandgraff">
+                            <div class="graff">
+
+                                <h3>Income vs Expense</h3>
+
+                                <div class="chart">
+
+                                    <div class="bar_box">
+
+                                        <div class="bar income_bar" id="incomeBar">
+                                        </div>
+
+                                        <p>Income</p>
+
+                                    </div>
+
+
+                                    <div class="bar_box">
+
+                                        <div class="bar expense_bar" id="expenseBar">
+                                        </div>
+
+                                        <p>Expense</p>
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                            <div class="Preferences">
+
+                                <div class="themes">
+                                    <h2>Preferences</h2>
+                                    <div class="theme">
+
+                                        <h4>Dark Mode</h4>
+                                        <label class="theme-switch">
+                                            <input type="checkbox" id="themeBtn">
+                                                <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="resetData">
+                                    <button class="delete_btn">Reset Data</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="transaction_list">
+                            <div class="search">
+                                <input type="text" placeholder="Search Transaction...">
+                            </div>
+                            <div class="transaction_tab">
+
+                            </div>
+                            <!-- <table class="transaction_table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>04 July 2026</td>
+                                        <td>Shopping</td>
+                                        <td>Personal</td>
+                                        <td>
+                                            <span class="expense">
+                                                Expense
+                                            </span>
+                                        </td>
+                                        <td>₹2000</td>
+                                        <td>
+                                            <button class="delete_btn">
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>
